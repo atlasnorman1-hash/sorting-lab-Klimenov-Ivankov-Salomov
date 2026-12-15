@@ -1,68 +1,86 @@
-//шаблон для выполнения лабораторной работы #1 по курсу "Основы программирования"
-//подробную информацию см. readme.md
-//Кирилл Егоров, ННГУ, 2024, переработано в 2026
-
+#define _CRT_SECURE_NO_WARNINGS 
 #include "sortings.h"
+#include <string.h>   
 
 int main() {
-	const int* baseArray;	//основной массив - заполняется значениями один раз в начале выполнения программы
-	int* currentArray;	//текущая копия массива
-	int arraySize = 0;	//размер массива
-	clock_t start, end;	//переменные для измерения времени выполнения функции сортировки
+    const int* baseArray;      
+    int* currentArray;         
+    int arraySize = 0;        
+    clock_t start, end;       
 
-	double times[5];	//массив, хранящий времена выполнения функций сортировки
-	char** names;	//двумерный массив названий сортировок - добавлёем название после выполнения каждого следующего алгоритма
-	//не забудьте выделить память для массива названий!
+    double times[5];          
+    char** names;              
 
-	printf("Enter size of the array, please: ");
-	scanf_s("%d", & arraySize);
+    printf("Enter size of the array, please: ");
+    scanf_s("%d", &arraySize); 
 
-	baseArray = generateArray(arraySize);
-	currentArray = (int*)malloc(arraySize * sizeof(int));
-	copyArray(baseArray, currentArray, arraySize);
+    
+    baseArray = generateArray(arraySize); 
+    if (baseArray == NULL) {              
+        printf("Memory allocation error\n");
+        return 1;
+    }
+    currentArray = (int*)malloc(arraySize * sizeof(int)); 
+    copyArray((int*)baseArray, currentArray, arraySize);  
 
-	//bubblesort
-	start = clock();
-	bubbleSort(currentArray, arraySize);
-	end = clock();
-	double timeBubble = ((double)(end - start)) / CLOCKS_PER_SEC;
-	printf("Bubble sort on %d elements took %.6f seconds\n", arraySize, timeBubble);
-	//добавить данные в массивы times, names!
+    names = (char**)malloc(4 * sizeof(char*));                       
+    names[0] = (char*)malloc(strlen("Bubble sort") + 1);             
+    names[1] = (char*)malloc(strlen("Recursive merge sort") + 1);    
+    names[2] = (char*)malloc(strlen("Iterative merge sort") + 1);    
+    names[3] = (char*)malloc(strlen("Quick sort") + 1);              
 
-	copyArray(baseArray, currentArray, arraySize);
+    strcpy(names[0], "Bubble sort");             
+    strcpy(names[1], "Recursive merge sort");    
+    strcpy(names[2], "Iterative merge sort");    
+    strcpy(names[3], "Quick sort");
 
-	//mergeSortRec
-	start = clock();
-	mergeSortRec(currentArray, arraySize);
-	end = clock();
-	double timemergeSortRec = ((double)(end - start)) / CLOCKS_PER_SEC;
-	printf("Bubble sort on %d elements took %.6f seconds\n", arraySize, timemergeSortRec);
-	//добавить данные в массивы times, names!
+   
+    start = clock();                              
+    bubbleSort(currentArray, arraySize);          
+    end = clock();                                
+    double timeBubble = ((double)(end - start)) / CLOCKS_PER_SEC; 
+    printf("Bubble sort on %d elements took %.6f seconds\n", arraySize, timeBubble);
+    times[0] = timeBubble;                        
 
-	copyArray(baseArray, currentArray, arraySize);
+    
+    copyArray((int*)baseArray, currentArray, arraySize); 
 
-	//mergesort
-	start = clock();
-	mergeSort(currentArray, arraySize);
-	end = clock();
-	double timemergeSort = ((double)(end - start)) / CLOCKS_PER_SEC;
-	printf("Bubble sort on %d elements took %.6f seconds\n", arraySize, timemergeSort);
-	//добавить данные в массивы times, names!
+    
+    start = clock();
+    mergeSortRec(currentArray, arraySize);        
+    end = clock();
+    double timemergeSortRec = ((double)(end - start)) / CLOCKS_PER_SEC;
+    printf("Recursive merge sort on %d elements took %.6f seconds\n", arraySize, timemergeSortRec);
+    times[1] = timemergeSortRec;                  
 
-	copyArray(baseArray, currentArray, arraySize);
+    copyArray((int*)baseArray, currentArray, arraySize); 
 
-	//quicksort
-	start = clock();
-	quickSort(currentArray, arraySize);
-	end = clock();
-	double timequickSort = ((double)(end - start)) / CLOCKS_PER_SEC;
-	printf("Bubble sort on %d elements took %.6f seconds\n", arraySize, timequickSort);
-	//добавить данные в массивы times, names!
+   
+    start = clock();
+    mergeSort(currentArray, arraySize);           
+    end = clock();
+    double timemergeSort = ((double)(end - start)) / CLOCKS_PER_SEC;
+    printf("Iterative merge sort on %d elements took %.6f seconds\n", arraySize, timemergeSort);
+    times[2] = timemergeSort;                    
 
-	//выводим таблицу
-	//printTable(names, times);
-	//сохраняем результаты в файл
-	//saveResults(names, times, "result.txt");
+    copyArray((int*)baseArray, currentArray, arraySize); 
+	
+    start = clock();
+    quickSort(currentArray, arraySize);           
+    end = clock();
+    double timequickSort = ((double)(end - start)) / CLOCKS_PER_SEC;
+    printf("Quick sort on %d elements took %.6f seconds\n", arraySize, timequickSort);
+    times[3] = timequickSort;                     
 
-	return 0;
+    
+    printTable(names, times);                     
+    saveResults(names, times, "result.txt");      
+
+    
+    for (int i = 0; i < 4; i++) free(names[i]);   
+    free(names);                                  
+    free(currentArray);                           
+    free((void*)baseArray);                     
+
+    return 0;
 }
