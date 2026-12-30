@@ -12,7 +12,7 @@ int main() {
     char** names;              
 
     printf("Enter size of the array, please: ");
-    scanf_s("%d", &arraySize); 
+    scanf("%d", &arraySize); 
 
     
     baseArray = generateArray(arraySize); 
@@ -23,16 +23,20 @@ int main() {
     currentArray = (int*)malloc(arraySize * sizeof(int)); 
     copyArray((int*)baseArray, currentArray, arraySize);  
 
-    names = (char**)malloc(4 * sizeof(char*));                       
+    names = (char**)malloc(5 * sizeof(char*));                       
     names[0] = (char*)malloc(strlen("Bubble sort") + 1);             
     names[1] = (char*)malloc(strlen("Recursive merge sort") + 1);    
     names[2] = (char*)malloc(strlen("Iterative merge sort") + 1);    
-    names[3] = (char*)malloc(strlen("Quick sort") + 1);              
-
+    names[3] = (char*)malloc(strlen("Quick sort") + 1); 
+	names[4] = (char*)malloc(strlen("Shell sort") + 1);
+	
     strcpy(names[0], "Bubble sort");             
     strcpy(names[1], "Recursive merge sort");    
     strcpy(names[2], "Iterative merge sort");    
     strcpy(names[3], "Quick sort");
+	strcpy(names[4], "Shell sort");
+
+
 
    
     start = clock();                              
@@ -70,14 +74,22 @@ int main() {
     end = clock();
     double timequickSort = ((double)(end - start)) / CLOCKS_PER_SEC;
     printf("Quick sort on %d elements took %.6f seconds\n", arraySize, timequickSort);
-    times[3] = timequickSort;                     
+    times[3] = timequickSort;  
+
+	copyArray((int*)baseArray, currentArray, arraySize);
+    start = clock();
+    shellSort(currentArray, arraySize);
+    end = clock();
+    double timeShell = ((double)(end - start)) / CLOCKS_PER_SEC;
+    printf("Shell sort on %d elements took %.6f seconds\n", arraySize, timeShell);
+    times[4] = timeShell;
 
     
-    printTable(names, times);                     
+    printTable(names, times); 
     saveResults(names, times, "result.txt");      
 
     
-    for (int i = 0; i < 4; i++) free(names[i]);   
+    for (int i = 0; i < 5; i++) free(names[i]);   
     free(names);                                  
     free(currentArray);                           
     free((void*)baseArray);                     
