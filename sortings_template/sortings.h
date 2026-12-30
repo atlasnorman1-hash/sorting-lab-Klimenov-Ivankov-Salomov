@@ -31,7 +31,7 @@ void printTable(char** names, double* times) {
     printf("\n==================== RESULTS ====================\n");
     printf("%-25s | %-15s\n", "Sorting algorithm", "Time (seconds)");
     printf("------------------------------------------------\n");
-    for (int i = 0; i < 4; i++) {               
+    for (int i = 0; i < 5; i++) {               
         printf("%-25s | %.6f\n", names[i], times[i]);
     }
     printf("================================================\n\n");
@@ -46,7 +46,7 @@ void saveResults(char** names, double* times, const char* fileName) {
     }
     fprintf(file, "%-25s | %-15s\n", "Sorting algorithm", "Time (seconds)");
     fprintf(file, "------------------------------------------------\n");
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < 5; i++) {
         fprintf(file, "%-25s | %.6f\n", names[i], times[i]);
     }
     fclose(file);                              
@@ -154,5 +154,14 @@ void quickSortHelper(int* array, int low, int high) {
 void quickSort(int* array, int arraySize) {
     if (arraySize > 1) {
         quickSortHelper(array, 0, arraySize - 1);
+    }
+}
+void shellSort(int* arr, int n) {
+    for (int step = n / 2; step > 0; step /= 2) {
+        for (int i = step; i < n; i++) {
+            int cur = arr[i], j = i;
+            for (; j >= step && arr[j - step] > cur; j -= step) arr[j] = arr[j - step];
+            arr[j] = cur;
+        }
     }
 }
